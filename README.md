@@ -15,6 +15,7 @@
 - [Key Features](#key-features)
 - [Repository Structure](#repository-structure)
 - [Getting Started](#getting-started)
+- [Module Interface](#module-interface)
 - [Configuration Parameters](#configuration-parameters)
 - [Test Cases](#test-cases)
 - [Known Limitations](#known-limitations)
@@ -182,6 +183,44 @@ To check recognition only, run `python src/speech_recognition_test.py`.
 
 ---
 
+## Module Interface
+
+The assistant is a single script (`src/voice_assistant.py`) built around two functions and one pretrained model. Their interfaces are:
+
+```python
+# ---- Speech output ----------------------------------------------------------
+def speak(text):               # text: Hindi reply string
+                               # Prints the reply, builds Hindi audio with gTTS (lang="hi"),
+                               # plays it with pygame, then deletes the temporary response.mp3
+
+# ---- Command logic ----------------------------------------------------------
+def auto_reply_logic(text):    # text: transcription produced by Wav2Vec2
+                               # Returns the Hindi reply for the matched keyword
+                               # (name, how are you, time, date, goodbye) or the fallback reply
+
+# ---- Speech recognition (loaded once at start-up) ---------------------------
+MODEL_NAME = "theainerd/Wav2Vec2-large-xlsr-hindi"
+processor = Wav2Vec2Processor.from_pretrained(MODEL_NAME)   # Normalises and prepares the audio
+model     = Wav2Vec2ForCTC.from_pretrained(MODEL_NAME)      # Outputs character scores per audio frame
+```
+
+Audio input is opened with these settings:
+
+```python
+CHUNK, RATE = 1024, 16000      # Samples per read, sample rate in Hz (64 ms per chunk)
+THRESHOLD   = 80               # Mean absolute amplitude above which a chunk counts as speech
+
+stream = p.open(
+    format=pyaudio.paInt16,    # 16-bit samples
+    channels=1,                # Mono microphone input
+    rate=RATE,
+    input=True,
+    frames_per_buffer=CHUNK,
+)
+```
+
+---
+
 ## Configuration Parameters
 
 | Parameter | Value | Description |
@@ -237,10 +276,20 @@ Each command is tested by speaking it clearly in Hindi and checking the reply pr
 
 ## Team
 
-**B.V. Raju Institute of Technology (BVRIT)** — Department of Electronics & Communication Engineering
+**B.V. Raju Institute of Technology** — Department of Electronics & Communication Engineering  
+*(Affiliated to JNTU, Hyderabad)*
 
-- Marka Balu
-- *Add teammate names here*
+**Project Title:** Development of a Localized Hindi Voice Assistant Using Raspberry Pi  
+
+| Name | Roll Number |
+|---|---|
+| Marka Balu | 24211A04D8 |
+| Mohammed Soniya | 24211A04F0 |
+| Penmetsa Bindu Satya Sri | 24211A04J4 |
+
+**Project Guide:** Mr. T P Kausalya Nandan, M.Tech (Ph.D) (Assistant Professor, Department of ECE)  
+**HOD:** Dr. B R Sanjeeva Reddy, B.E, M.Tech, PhD  
+**Academic Year:** 2025–2026
 
 ---
 
@@ -251,3 +300,8 @@ Each command is tested by speaking it clearly in Hindi and checking the reply pr
 3. Hugging Face model: [theainerd/Wav2Vec2-large-xlsr-hindi](https://huggingface.co/theainerd/Wav2Vec2-large-xlsr-hindi)
 4. [gTTS documentation](https://gtts.readthedocs.io)
 5. [PyAudio documentation](https://people.csail.mit.edu/hubert/pyaudio/)
+6. [PyTorch documentation](https://pytorch.org/docs/stable/index.html)
+7. [Hugging Face Transformers documentation](https://huggingface.co/docs/transformers)
+8. [pygame documentation](https://www.pygame.org/docs/)
+9. [NumPy documentation](https://numpy.org/doc/)
+10. Project report: *Development of a Localized Hindi Voice Assistant Using Raspberry Pi* (see [`docs/`](docs/)).
