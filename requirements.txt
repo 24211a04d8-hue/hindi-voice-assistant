@@ -1,0 +1,6 @@
+torch
+transformers
+numpy
+pyaudio
+gTTS
+pygame
