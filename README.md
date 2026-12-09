@@ -1,8 +1,8 @@
-# Hindi Voice Assistant
+# Real-Time Hindi Voice Assistant Using Wav2Vec2
 
-![Python](https://img.shields.io/badge/Python-3-blue) ![Status](https://img.shields.io/badge/status-work%20in%20progress-orange)
+> A Python-based voice assistant that listens in Hindi, transcribes speech with a pretrained Wav2Vec2 model, and replies in spoken Hindi.
 
-A real-time **Hindi voice assistant** that listens through a microphone, transcribes Hindi speech with a pretrained **Wav2Vec2** model, decides on a reply using keyword matching, and speaks the answer back in Hindi.
+![Language](https://img.shields.io/badge/Language-Python-3776AB) ![Speech](https://img.shields.io/badge/Speech-Hindi-FF9933) ![Framework](https://img.shields.io/badge/Framework-PyTorch-EE4C2C) ![STT Model](https://img.shields.io/badge/STT_Model-Wav2Vec2_XLSR-0A66C2) ![TTS](https://img.shields.io/badge/TTS-gTTS-4285F4) ![Audio](https://img.shields.io/badge/Audio-PyAudio-6F42C1) ![Status](https://img.shields.io/badge/Status-Prototype-blue)
 
 ---
 
